@@ -1,0 +1,11 @@
+doxygen/doxygen_new_line_after_brief=true
+doxygen/doxygen_use_brief_tag=false
+doxygen/doxygen_use_javadoc_tags=true
+doxygen/doxygen_use_pre_tag=false
+doxygen/doxygen_use_structural_commands=false
+eclipse.preferences.version=1
+environment/project/0.612666271/PATH/delimiter=;
+environment/project/0.612666271/PATH/operation=replace
+environment/project/0.612666271/PATH/value=C\:\\ST\\STM32CubeIDE_2.1.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools.make.win32_2.2.100.202601091506\\tools\\bin;C\:\\Users\\saval\\Desktop\\ARM_Toolchain_x64\\arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi\\bin;C\:\\Users\\saval\\Desktop\\SRecord;C\:\\Program Files\\CMake\\bin
+environment/project/0.612666271/append=true
+environment/project/0.612666271/appendContributed=true
