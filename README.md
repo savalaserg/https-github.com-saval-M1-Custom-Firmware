@@ -1,39 +1,36 @@
-# MonstaTek M1 Custom Firmware
+# MonstaTek M1 - Advanced Custom Firmware (Windows Optimized)
 
-This repository contains custom firmware for the **MonstaTek M1** digital multitool. It is based on the official source code with added applications and critical build fixes for compiling on Windows environments.
+This repository contains a feature-enhanced fork of the **MonstaTek M1** firmware. It is specifically optimized for stable development and compilation on **Windows** using the ARM GNU Toolchain and STM32CubeIDE.
 
-## 🚀 New Applications
+## 🚀 Added Features
 
-### 1. Hello M1
-A simple greeting application to verify system integrity and UI rendering.
+### 📡 Expanded Sub-GHz Frequencies
+*   Added **434.42 MHz** (Common vehicle/weather telemetry).
+*   Added **868.35 MHz** (European LoRa/IoT/Gate standard).
 
-### 2. ASCII Art Generator
-A retro-inspired gallery of ASCII art.
-*   **Features:** Includes Skull, Ghost, and Robot art.
-*   **Controls:** Use `LEFT`/`RIGHT` to cycle through the art, and `BACK` to exit to the main menu.
+### 🛠️ GPIO Status Monitor
+*   Turns the M1 into a real-time logic probe.
+*   Monitor the HIGH/LOW state of 6+ external pins simultaneously.
+*   Accessible via the Main Menu.
 
-## 🛠️ Windows Build Fixes
+### 🎨 ASCII Art Generator
+*   A retro gallery featuring a Skull, Ghost, and Robot.
+*   Uses optimized fonts for the M1's ERC240160 display.
 
-This version includes specialized fixes to bypass known bugs in the ARM GNU Toolchain (GCC) when building on Windows:
-- **DMA Stub Driver:** Implemented `m1_csrc/dma_stubs.c` to resolve "internal compiler errors" (segmentation faults) caused by the official STM32H5 DMA Extended drivers.
-- **Optimization Overrides:** Configured specific files to use `-O0` where necessary to maintain compiler stability.
-- **CMake Integration:** Enhanced `CMakeLists.txt` and `Makefile` for easier command-line building without a full IDE.
+### 👋 Hello M1
+*   Verification app for testing UI updates and event handling.
 
-## 📦 How to Build
+## 🛡️ Stability & Windows Build Fixes
+This fork solves the notorious **"Internal Compiler Error: Segmentation Fault"** when building on Windows by:
+1.  Applying `#pragma GCC optimize ("O0")` to the `stm32h5xx_hal_dma_ex.c` driver.
+2.  Configuring specific CMake flags to bypass buggy optimization passes (`evrp`, `vrp`) in the ARM compiler.
+3.  **Result:** Full DMA support is maintained, ensuring the device boots and displays correctly (no black screen bricking).
 
-### Option A: STM32CubeIDE (Recommended)
-1. Import the project into STM32CubeIDE.
-2. Ensure the `PATH` in project properties includes the ARM Toolchain, CMake, and SRecord.
-3. Click the **Hammer (Build)** icon.
-
-### Option B: Command Line
-1. Ensure `cmake`, `make`, and `arm-none-eabi-gcc` are in your PATH.
-2. Run `make all`.
-
-## 💾 Installation
-1. Locate the compiled binary: `build/MonstaTek_M1_v0800_wCRC.bin`.
-2. Copy the `.bin` file to the root of your M1's microSD card.
-3. On the device, navigate to **Settings > Firmware Update** and select the file.
+## 📦 Build Instructions (Windows)
+1.  **Requirement:** STM32CubeIDE 2.1.0+ and CMake.
+2.  **Environment:** Ensure your IDE `PATH` includes the ARM Toolchain, CMake, and SRecord.
+3.  **Build:** Use the Hammer icon in STM32CubeIDE.
+4.  **Flash:** Use `MonstaTek_M1_v0800_wCRC.bin` found in the `build` folder.
 
 ---
-*Disclaimer: This is experimental firmware. Use at your own risk.*
+*Developed by savalaserg with CLI-assisted optimization.*

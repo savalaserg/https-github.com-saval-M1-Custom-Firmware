@@ -91,6 +91,7 @@ target_sources(m1_01 INTERFACE
     ../../Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_crc.c
     ../../Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_crc_ex.c
     ../../Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_dma.c
+    ../../Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_dma_ex.c
     ../../Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_exti.c
     ../../Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_flash.c
     ../../Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_flash_ex.c
@@ -382,7 +383,7 @@ target_sources(m1_01 INTERFACE
     ../../m1_csrc/privateprofilestring.c
     ../../m1_csrc/m1_hello_world.c
     ../../m1_csrc/m1_ascii_art.c
-    ../../m1_csrc/dma_stubs.c
+    ../../m1_csrc/m1_gpio_monitor.c
     ../../m1_csrc/uiView.c
 )
 
@@ -397,4 +398,4 @@ if(CMAKE_C_STANDARD LESS 11)
     message(ERROR "Generated code requires C11 or higher")
 endif()
 
-set_source_files_properties(../../Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_dma_ex.c PROPERTIES COMPILE_FLAGS "-O0 -fno-tree-evrp -fno-guess-branch-probability")
+set_source_files_properties(../../Drivers/STM32H5xx_HAL_Driver/Src/stm32h5xx_hal_dma_ex.c PROPERTIES COMPILE_FLAGS "-O0 -fno-tree-evrp -fno-tree-vrp -fno-tree-dominator-opts")

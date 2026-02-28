@@ -32,6 +32,7 @@
 #include "m1_bt.h"
 #include "m1_hello_world.h"
 #include "m1_ascii_art.h"
+#include "m1_gpio_monitor.h"
 
 /*************************** D E F I N E S ************************************/
 
@@ -354,10 +355,15 @@ S_M1_Menu_t menu_Ascii_Art =
     "ASCII Art", ascii_art_run, NULL, NULL, 0, 0, NULL, NULL, NULL
 };
 
+S_M1_Menu_t menu_GPIO_Monitor =
+{
+    "GPIO Monitor", gpio_monitor_run, NULL, NULL, 0, 0, NULL, NULL, NULL
+};
+
 const S_M1_Menu_t menu_Main =
 {
-    "Main Menu", NULL, NULL, NULL, 10, 0, NULL, NULL,
-    {&menu_Sub_GHz, &menu_125KHz_RFID, &menu_NFC, &menu_Infrared, &menu_GPIO, &menu_Wifi, &menu_Bluetooth, &menu_Settings, &menu_Hello_World, &menu_Ascii_Art}
+    "Main Menu", NULL, NULL, NULL, 11, 0, NULL, NULL,
+    {&menu_Sub_GHz, &menu_125KHz_RFID, &menu_NFC, &menu_Infrared, &menu_GPIO, &menu_Wifi, &menu_Bluetooth, &menu_Settings, &menu_Hello_World, &menu_Ascii_Art, &menu_GPIO_Monitor}
 };
 
 
