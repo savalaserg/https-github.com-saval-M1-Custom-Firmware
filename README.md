@@ -1,68 +1,39 @@
-<!-- See COPYING.txt for license details. -->
+# MonstaTek M1 Custom Firmware
 
-# M1 Firmware
+This repository contains custom firmware for the **MonstaTek M1** digital multitool. It is based on the official source code with added applications and critical build fixes for compiling on Windows environments.
 
-Firmware for the M1 NFC/RFID multi-protocol device, built on STM32H5.
+## 🚀 New Applications
 
-## Overview
+### 1. Hello M1
+A simple greeting application to verify system integrity and UI rendering.
 
-The M1 firmware provides support for:
+### 2. ASCII Art Generator
+A retro-inspired gallery of ASCII art.
+*   **Features:** Includes Skull, Ghost, and Robot art.
+*   **Controls:** Use `LEFT`/`RIGHT` to cycle through the art, and `BACK` to exit to the main menu.
 
-- **NFC** (13.56 MHz)
-- **LF RFID** (125 kHz)
-- **Sub-GHz** (315–915 MHz)
-- **Infrared** (IR transmit/receive)
-- **Bluetooth** (BLE scan, advertise, GATT; via ESP32 co-processor)
-- **WiFi** (AP scan, station/AP modes; via ESP32 co-processor)
-- **Battery** monitoring
-- **Display** (ST7586s ERC240160)
-- **USB** (CDC, MSC)
+## 🛠️ Windows Build Fixes
 
-## Hardware
+This version includes specialized fixes to bypass known bugs in the ARM GNU Toolchain (GCC) when building on Windows:
+- **DMA Stub Driver:** Implemented `m1_csrc/dma_stubs.c` to resolve "internal compiler errors" (segmentation faults) caused by the official STM32H5 DMA Extended drivers.
+- **Optimization Overrides:** Configured specific files to use `-O0` where necessary to maintain compiler stability.
+- **CMake Integration:** Enhanced `CMakeLists.txt` and `Makefile` for easier command-line building without a full IDE.
 
-- **MCU:** STM32H573VIT6 (32-bit, 2MB Flash, 100LQFP)
-- **Hardware revision:** 2.x
+## 📦 How to Build
 
-See [HARDWARE.md](HARDWARE.md) for more details.
+### Option A: STM32CubeIDE (Recommended)
+1. Import the project into STM32CubeIDE.
+2. Ensure the `PATH` in project properties includes the ARM Toolchain, CMake, and SRecord.
+3. Click the **Hammer (Build)** icon.
 
-## Documentation
+### Option B: Command Line
+1. Ensure `cmake`, `make`, and `arm-none-eabi-gcc` are in your PATH.
+2. Run `make all`.
 
-- [Build Tool (mbt)](documentation/mbt.md) – Build with STM32CubeIDE or VS Code
-- [Architecture](ARCHITECTURE.md) – Project structure
-- [Development](DEVELOPMENT.md) – Development guidelines
+## 💾 Installation
+1. Locate the compiled binary: `build/MonstaTek_M1_v0800_wCRC.bin`.
+2. Copy the `.bin` file to the root of your M1's microSD card.
+3. On the device, navigate to **Settings > Firmware Update** and select the file.
 
-## Building
-
-**See [documentation/mbt.md](documentation/mbt.md) for full build instructions** (STM32CubeIDE and VS Code setup, extensions, and optional post-build CRC).
-
-### Prerequisites
-
-- **STM32CubeIDE 1.17+** (recommended), or  
-- **VS Code** with ARM GCC 14.2, CMake Tools, Cortex-Debug, and Ninja, or
-- **Linux** with ARM GCC toolchain and Ninja
-
-### Build steps
-
-**Linux:**  
-```bash
-make
-```
-
-Output: `./artifacts/` (MonstaTek_M1_v0800.elf, .bin, .hex)
-
-**STM32CubeIDE:**  
-Open the project and build in the IDE.
-
-**VS Code:**  
-1. Configure the project (e.g. `gcc-14_2_build-release` or `gcc-14_2_build-debug`)  
-2. Build via the Build icon  
-
-Output: `./out/build/gcc-14_2_build-release` (VS Code) or `./Release` (STM32CubeIDE)
-
-## Contributing
-
-Contributions are welcome. See [CONTRIBUTING.md](.github/CONTRIBUTING.md) and the [Code of Conduct](.github/CODE_OF_CONDUCT.md).
-
-## License
-
-See [LICENSE](LICENSE) for details.
+---
+*Disclaimer: This is experimental firmware. Use at your own risk.*
